@@ -1,0 +1,60 @@
+rules_version = '2';
+
+// Firestore Security Rules — Fixh-Article
+// Tempel aturan ini di Firebase Console -> Firestore Database -> Rules
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Helper: cek apakah uid yang sedang login terdaftar sebagai admin,
+    // dengan membaca dokumen /users/{uid} miliknya sendiri.
+    function isAdmin() {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+    }
+
+    // ---- usernames: reservasi keunikan username ----
+    match /usernames/{username} {
+      allow read: if true;
+      allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow delete: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+
+    // ---- users: profil publik (foto, nama, statistik level, role) ----
+    match /users/{uid} {
+      allow read: if true;
+      // role TIDAK boleh diisi sendiri oleh user saat membuat akun (selalu "user"
+      // dari auth.js). Hanya admin yang boleh mengubah field role milik user lain.
+      allow create: if isSignedIn() && request.auth.uid == uid
+                    && request.resource.data.role == "user";
+      allow update: if isSignedIn() && (
+                      request.auth.uid == uid &&
+                        (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['role'])) ||
+                      // user lain hanya boleh menambah likeCount/viewCount/articleCount (efek like/baca/post)
+                      request.resource.data.diff(resource.data).affectedKeys()
+                        .hasOnly(['likeCount', 'viewCount', 'articleCount']) ||
+                      isAdmin()
+                    );
+      allow delete: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+    }
+
+    // ---- articles: konten utama platform ----
+    match /articles/{articleId} {
+      allow read: if true;
+      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+      allow update: if isSignedIn() && (
+                      resource.data.authorId == request.auth.uid ||
+                      request.resource.data.diff(resource.data).affectedKeys()
+                        .hasOnly(['likeCount', 'likedBy', 'viewCount']) ||
+                      isAdmin()
+                    );
+      allow delete: if isSignedIn() && (resource.data.authorId == request.auth.uid || isAdmin());
+    }
+  }
+}
+

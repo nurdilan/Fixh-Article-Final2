@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fixh-Article — Tulis. Bagikan. Dibaca.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== MOBILE TOPBAR ===== -->
+<header class="mobile-topbar">
+  <button class="hamburger-btn" id="hamburgerBtn" aria-label="Buka menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="mobile-logo">Fixh<span>-</span>Article</div>
+  <button class="mobile-avatar-btn" id="mobileAvatarBtn" aria-label="Profil"></button>
+</header>
+
+<div class="app-shell">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark">F</span>
+      <span class="brand-word">Fixh<i>-</i>Article</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-view="home">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M4 11.5L12 4l8 7.5M6 9.5V20h12V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-view="profile">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 20c1.4-3.6 4.4-5.5 7.5-5.5s6.1 1.9 7.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Profile</span>
+      </button>
+      <button class="nav-item" id="categoriesToggle">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Categories</span>
+        <svg class="nav-caret" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="category-tree" id="categoryTree"></div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="sidebar-user" id="sidebarUserBtn">
+        <span class="sidebar-user-avatar" id="sidebarUserAvatar"></span>
+        <span class="sidebar-user-info">
+          <span class="sidebar-user-name" id="sidebarUserName">Tamu</span>
+          <span class="sidebar-user-level" id="sidebarUserLevel">Masuk untuk menulis</span>
+        </span>
+      </button>
+      <button class="sidebar-logout-btn" id="sidebarLogoutBtn" hidden title="Keluar">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Logout</span>
+      </button>
+      <button class="sidebar-admin-btn" id="sidebarAdminBtn" hidden title="Dashboard Admin">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span>Dashboard Admin</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ---------- HOME VIEW ---------- -->
+    <section class="view" id="view-home">
+
+      <div class="hero-card">
+        <div class="hero-eyebrow">Edisi <span id="heroDate">—</span></div>
+        <h1 class="hero-title">Fixh<i>-</i>Article</h1>
+        <p class="hero-sub">Sejumlah artikel diunggah oleh sumber resmi dan perorangan. Ditulis manusia, dikurasi oleh komunitas.</p>
+        <div class="hero-stats" id="heroStats">
+          <div class="hero-stat"><strong id="statArticles">0</strong><span>Artikel</span></div>
+          <div class="hero-stat"><strong id="statAuthors">0</strong><span>Penulis</span></div>
+          <div class="hero-stat"><strong id="statViews">0</strong><span>Dibaca</span></div>
+        </div>
+      </div>
+
+      <div class="section-row">
+        <h2 class="section-title" id="feedTitle">Terbaru</h2>
+        <div class="feed-search">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input type="text" id="searchInput" placeholder="Cari judul, isi, atau penulis…">
+        </div>
+      </div>
+
+      <div class="article-grid" id="articleGrid">
+        <!-- article cards injected here -->
+      </div>
+
+      <div class="empty-state" id="homeEmptyState" hidden>
+        <p>Belum ada artikel di sini.</p>
+        <span>Jadilah yang pertama menulis untuk kategori ini.</span>
+      </div>
+
+      <nav class="pagination" id="pagination"></nav>
+    </section>
+
+    <!-- ---------- ARTICLE DETAIL VIEW ---------- -->
+    <section class="view" id="view-article" hidden>
+      <button class="back-link" data-back="home">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Kembali
+      </button>
+
+      <article class="article-full" id="articleFull">
+        <div class="article-full-category" id="articleCategoryTag">Kategori</div>
+        <h1 class="article-full-title" id="articleTitle">Judul Artikel</h1>
+        <div class="article-full-meta">
+          <button class="author-chip" id="articleAuthorChip">
+            <span class="author-avatar" id="articleAuthorAvatar"></span>
+            <span class="author-chip-text">
+              <span class="author-chip-name" id="articleAuthorName">Penulis</span>
+              <span class="author-chip-level" id="articleAuthorLevel">Level 1</span>
+            </span>
+          </button>
+          <span class="meta-dot"></span>
+          <span id="articleDate">—</span>
+          <span class="meta-dot"></span>
+          <span id="articleViews">0 dibaca</span>
+        </div>
+
+        <hr class="rule">
+
+        <div class="article-full-body" id="articleBody"></div>
+
+        <hr class="rule">
+
+        <div class="article-full-footer">
+          <button class="like-btn" id="likeBtn">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-9.3-8.8C1 8 2.4 5 5.6 5c1.8 0 3.2 1 4 2.3.8-1.3 2.2-2.3 4-2.3 3.2 0 4.6 3 3.9 6.2C20 15.6 12 20 12 20z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span id="likeCount">0</span>
+          </button>
+          <div class="article-source">
+            Sumber: <button class="source-link" id="sourceLink">Nama</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ---------- PROFILE VIEW (own / others) ---------- -->
+    <section class="view" id="view-profile" hidden>
+
+      <div class="profile-header">
+        <div class="profile-photo-wrap">
+          <span class="profile-photo" id="profilePhoto"></span>
+          <button class="photo-edit-btn" id="photoEditBtn" title="Ganti foto profil">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 20h4l10.5-10.5a2 2 0 000-2.8l-1.2-1.2a2 2 0 00-2.8 0L4 16v4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="profile-id">
+          <div class="profile-name-row">
+            <h1 class="profile-name" id="profileName">Nama Pengguna</h1>
+            <button class="icon-btn" id="nameEditBtn" title="Ganti nama" hidden>
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 20h4l10.5-10.5a2 2 0 000-2.8l-1.2-1.2a2 2 0 00-2.8 0L4 16v4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="profile-level-badge" id="profileLevelBadge">Level 1 · Penulis Baru</div>
+          <div class="level-progress-track">
+            <div class="level-progress-fill" id="profileLevelFill"></div>
+          </div>
+          <div class="level-progress-label" id="profileLevelLabel">0 / 0 poin ke level berikutnya</div>
+        </div>
+
+        <div class="profile-actions" id="profileOwnActions" hidden>
+          <button class="btn btn-ghost" id="accountSettingsBtn">Pengaturan Akun</button>
+          <button class="btn btn-primary" id="createArticleBtn">Tulis Artikel</button>
+        </div>
+      </div>
+
+      <div class="profile-stats-row">
+        <div class="profile-stat"><strong id="profileArticleCount">0</strong><span>Artikel</span></div>
+        <div class="profile-stat"><strong id="profileLikeCount">0</strong><span>Like Diterima</span></div>
+        <div class="profile-stat"><strong id="profileViewCount">0</strong><span>Total Dibaca</span></div>
+      </div>
+
+      <div class="profile-tabs" id="profileTabs">
+        <button class="tab-btn active" data-tab="articles">Artikel</button>
+        <button class="tab-btn" data-tab="account" id="accountTabBtn" hidden>Akun Saya</button>
+      </div>
+
+      <div class="tab-panel" id="tab-articles">
+        <div class="my-article-list" id="myArticleList"></div>
+        <div class="empty-state" id="profileEmptyState" hidden>
+          <p>Belum ada artikel.</p>
+          <span>Tulisan yang dipublikasikan akan muncul di sini.</span>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-account" hidden>
+        <div class="account-card">
+          <h3>Ubah Nama Pengguna</h3>
+          <div class="account-field-row">
+            <input type="text" id="accountUsernameInput" placeholder="Nama pengguna baru">
+            <button class="btn btn-primary" id="saveUsernameBtn">Simpan</button>
+          </div>
+          <p class="field-hint" id="usernameHint"></p>
+        </div>
+
+        <div class="account-card">
+          <h3>Ubah Kata Sandi</h3>
+          <div class="account-field-stack">
+            <input type="password" id="accountCurrentPassword" placeholder="Kata sandi saat ini">
+            <input type="password" id="accountNewPassword" placeholder="Kata sandi baru (min. 6 karakter)">
+            <button class="btn btn-primary" id="savePasswordBtn">Ubah Kata Sandi</button>
+          </div>
+          <p class="field-hint" id="passwordHint"></p>
+        </div>
+
+        <div class="account-card account-card-danger">
+          <h3>Hapus Akun</h3>
+          <p class="field-hint">Tindakan ini permanen. Semua artikel yang Anda buat akan ikut terhapus.</p>
+          <button class="btn btn-danger" id="deleteAccountBtn">Hapus Akun Saya</button>
+        </div>
+
+        <div class="account-card">
+          <h3>Keluar dari Akun</h3>
+          <p class="field-hint">Anda akan diarahkan ke halaman login dan perlu masuk kembali untuk mengakses fitur akun.</p>
+          <button class="btn btn-ghost" id="accountLogoutBtn">
+            <svg viewBox="0 0 24 24" fill="none" width="15" height="15"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Logout
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ---------- LOGIN VIEW (dedicated page — logout redirects here) ---------- -->
+    <section class="view" id="view-login" hidden>
+      <div class="login-page">
+        <div class="login-card">
+          <div class="login-brand">
+            <span class="brand-mark">F</span>
+            <span class="brand-word" style="color:var(--ink)">Fixh<i>-</i>Article</span>
+          </div>
+          <h1 class="login-title" id="loginPageTitle">Masuk ke akun Anda</h1>
+          <p class="login-sub" id="loginPageSub">Masuk untuk menulis, menyukai, dan mengelola artikel Anda.</p>
+
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-auth-page="login">Masuk</button>
+            <button class="auth-tab" data-auth-page="register">Daftar</button>
+          </div>
+
+          <form class="auth-form" id="loginPageForm">
+            <label>Nama pengguna</label>
+            <input type="text" id="loginPageUsername" required autocomplete="username">
+            <label>Kata sandi</label>
+            <input type="password" id="loginPagePassword" required autocomplete="current-password">
+            <p class="form-error" id="loginPageError"></p>
+            <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+          </form>
+
+          <form class="auth-form" id="registerPageForm" hidden>
+            <label>Nama pengguna</label>
+            <input type="text" id="registerPageUsername" required minlength="3" maxlength="20">
+            <label>Kata sandi</label>
+            <input type="password" id="registerPagePassword" required minlength="6" autocomplete="new-password">
+            <p class="form-error" id="registerPageError"></p>
+            <button type="submit" class="btn btn-primary btn-block">Buat Akun</button>
+          </form>
+
+          <button class="login-skip-btn" data-back="home">Lewati, jelajahi sebagai tamu &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- ACCESS DENIED VIEW ---------- -->
+    <section class="view" id="view-denied" hidden>
+      <div class="denied-page">
+        <svg viewBox="0 0 24 24" fill="none" width="56" height="56"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 8l8 8M16 8l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h1>Access Denied — Admin Only</h1>
+        <p>Halaman ini hanya bisa diakses oleh akun dengan peran admin.</p>
+        <button class="btn btn-primary" data-back="home">Kembali ke Beranda</button>
+      </div>
+    </section>
+
+    <!-- ---------- ADMIN DASHBOARD VIEW ---------- -->
+    <section class="view view-admin" id="view-admin" hidden>
+      <aside class="admin-sidebar">
+        <div class="admin-sidebar-brand">
+          <span class="brand-mark">F</span>
+          <span>Admin Panel</span>
+        </div>
+        <nav class="admin-nav">
+          <button class="admin-nav-item active" data-admin-tab="overview">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="9" rx="1.3" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="3" width="7" height="5" rx="1.3" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="12" width="7" height="9" rx="1.3" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="16" width="7" height="5" rx="1.3" stroke="currentColor" stroke-width="1.6"/></svg>
+            Ringkasan
+          </button>
+          <button class="admin-nav-item" data-admin-tab="articles">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 4h14v16l-7-3-7 3V4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            Semua Artikel
+          </button>
+          <button class="admin-nav-item" data-admin-tab="users">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 20c1.2-3.4 3.8-5.2 6.5-5.2s5.3 1.8 6.5 5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="17.5" cy="8.5" r="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 14.7c2.3.2 4.2 1.8 5.1 4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Pengguna
+          </button>
+        </nav>
+        <button class="admin-exit-btn" data-back="home">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Keluar dari Admin
+        </button>
+      </aside>
+
+      <div class="admin-content">
+        <header class="admin-topbar">
+          <h1 id="adminTabTitle">Ringkasan</h1>
+          <div class="admin-topbar-user">
+            <span class="admin-badge">Admin</span>
+            <span id="adminTopbarName">—</span>
+          </div>
+        </header>
+
+        <div class="admin-panel" id="admin-panel-overview">
+          <div class="admin-stats-grid">
+            <div class="admin-stat-card">
+              <span class="admin-stat-label">Total Pengguna</span>
+              <strong id="adminStatUsers">0</strong>
+            </div>
+            <div class="admin-stat-card">
+              <span class="admin-stat-label">Total Artikel</span>
+              <strong id="adminStatArticles">0</strong>
+            </div>
+            <div class="admin-stat-card">
+              <span class="admin-stat-label">Total Kategori</span>
+              <strong id="adminStatCategories">0</strong>
+            </div>
+          </div>
+          <div class="admin-recent">
+            <h3>Artikel Terbaru</h3>
+            <div class="admin-table-wrap" id="adminRecentArticles"></div>
+          </div>
+        </div>
+
+        <div class="admin-panel" id="admin-panel-articles" hidden>
+          <div class="admin-panel-toolbar">
+            <div class="feed-search admin-search">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <input type="text" id="adminArticleSearch" placeholder="Cari judul atau penulis…">
+            </div>
+          </div>
+          <div class="admin-table-wrap" id="adminArticlesTable"></div>
+        </div>
+
+        <div class="admin-panel" id="admin-panel-users" hidden>
+          <div class="admin-table-wrap" id="adminUsersTable"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===== AUTH MODAL ===== -->
+<div class="modal-overlay" id="authModal" hidden>
+  <div class="modal auth-modal">
+    <button class="modal-close" data-close="authModal">&times;</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth="login">Masuk</button>
+      <button class="auth-tab" data-auth="register">Daftar</button>
+    </div>
+
+    <form class="auth-form" id="loginForm">
+      <label>Nama pengguna</label>
+      <input type="text" id="loginUsername" required autocomplete="username">
+      <label>Kata sandi</label>
+      <input type="password" id="loginPassword" required autocomplete="current-password">
+      <p class="form-error" id="loginError"></p>
+      <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+    </form>
+
+    <form class="auth-form" id="registerForm" hidden>
+      <label>Nama pengguna</label>
+      <input type="text" id="registerUsername" required minlength="3" maxlength="20">
+      <label>Kata sandi</label>
+      <input type="password" id="registerPassword" required minlength="6" autocomplete="new-password">
+      <p class="form-error" id="registerError"></p>
+      <button type="submit" class="btn btn-primary btn-block">Buat Akun</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== CREATE / EDIT ARTICLE MODAL ===== -->
+<div class="modal-overlay" id="editorModal" hidden>
+  <div class="modal editor-modal">
+    <button class="modal-close" data-close="editorModal">&times;</button>
+    <h2 class="modal-title" id="editorModalTitle">Tulis Artikel</h2>
+
+    <form class="editor-form" id="articleForm">
+      <input type="hidden" id="articleId">
+
+      <label>Judul</label>
+      <input type="text" id="articleTitleInput" placeholder="Judul yang menarik perhatian…" required maxlength="120">
+
+      <label>Kategori</label>
+      <select id="articleCategorySelect" required></select>
+
+      <label>Isi Artikel</label>
+      <textarea id="articleContentInput" rows="10" placeholder="Tulis isi artikel di sini…" required></textarea>
+
+      <label>Gambar Thumbnail <span class="label-optional">(opsional — tempel URL gambar)</span></label>
+      <input type="url" id="articleThumbnailInput" placeholder="https://contoh.com/gambar.jpg">
+      <div class="thumbnail-preview" id="thumbnailPreview" hidden>
+        <img id="thumbnailPreviewImg" alt="Pratinjau thumbnail">
+        <button type="button" class="thumbnail-remove-btn" id="thumbnailRemoveBtn">&times;</button>
+      </div>
+
+      <label>Warna sampul <span class="label-optional">(dipakai jika tanpa thumbnail)</span></label>
+      <div class="cover-swatches" id="coverSwatches"></div>
+
+      <p class="form-error" id="articleFormError"></p>
+
+      <div class="editor-actions">
+        <button type="button" class="btn btn-ghost" data-close="editorModal">Batal</button>
+        <button type="submit" class="btn btn-primary" id="postArticleBtn">Publikasikan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== CONFIRM MODAL (delete article / account) ===== -->
+<div class="modal-overlay" id="confirmModal" hidden>
+  <div class="modal confirm-modal">
+    <h3 id="confirmTitle">Yakin?</h3>
+    <p id="confirmMessage"></p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="confirmCancelBtn">Batal</button>
+      <button class="btn btn-danger" id="confirmOkBtn">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
